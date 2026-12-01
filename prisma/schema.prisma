@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum InvoiceStatus {
+  DRAFT
+  PENDING
+  IN_ESCROW
+  PAID
+  RELEASED
+  CANCELLED
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  businessName String
+  invoices     Invoice[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Invoice {
+  id          String           @id @default(uuid())
+  reference   String           @unique
+  userId      String
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clientName  String
+  clientEmail String
+  title       String
+  status      InvoiceStatus    @default(PENDING)
+  isEscrow    Boolean          @default(true)
+  totalKobo   Int
+  dueDate     DateTime?
+  paidAt      DateTime?
+  releasedAt  DateTime?
+  items       InvoiceItem[]
+  logs        TransactionLog[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model InvoiceItem {
+  id            String  @id @default(uuid())
+  invoiceId     String
+  invoice       Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  description   String
+  quantity      Int
+  unitPriceKobo Int
+}
+
+model TransactionLog {
+  id          String   @id @default(uuid())
+  invoiceId   String
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  paystackRef String   @unique
+  eventType   String
+  amountKobo  Int
+  rawPayload  Json
+  createdAt   DateTime @default(now())
+}
