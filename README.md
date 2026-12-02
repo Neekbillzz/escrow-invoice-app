@@ -2,9 +2,9 @@
 
 A production-grade RESTful backend for creating, managing, and settling standard and escrow-protected invoices with Paystack checkout integration, HMAC SHA-512 webhook verification, atomic database transactions, and immutable audit logging.
 
-> Frontend Repository: [escrow-invoice-ui](https://github.com/Neekbillzz/escrow-invoice-ui) _(Update link if repo name differs)_  
-> Live API Base URL: https://your-api.onrender.com _(Update after Render deployment)_  
-> Live Web App: https://your-app.vercel.app _(Update after Vercel deployment)_
+> Frontend Repository: https://github.com/Neekbillzz/escrow-invoice-ui  
+> Live API Base URL: https://escrow-invoice.onrender.com/health  
+> Live Web App: https://escrow-invoice.vercel.app
 
 ---
 
